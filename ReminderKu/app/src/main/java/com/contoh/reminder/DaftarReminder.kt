@@ -32,29 +32,11 @@ object DaftarReminder {
 
         Reminder(
             id = 1,
-            judul = "Minum air",
-            pesan = "Jangan lupa minum segelas air putih.",
-            jam = 9, menit = 0,
-            ulangi = Ulangi.SetiapHari
-        ),
-
-        Reminder(
-            id = 2,
-            judul = "Olahraga",
-            pesan = "Waktunya olahraga 30 menit.",
-            jam = 6, menit = 30,
-            ulangi = Ulangi.SetiapMinggu(
-                setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
-            )
-        ),
-
-        Reminder(
-            id = 3,
-            judul = "Bayar tagihan listrik",
-            pesan = "Tagihan listrik jatuh tempo hari ini.",
-            jam = 10, menit = 0,
-            ulangi = Ulangi.Sekali(LocalDate.of(2026, 12, 20))
-        ),
+            judul = "Isi Absen Maganghub",
+            pesan = "https://monev.maganghub.kemnaker.go.id/dashboard/riwayat?date=2026-12-19&view=detail",
+            jam = 15, menit = 0,
+            ulangi = Ulangi.SetiapMinggu(setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY))
+        )
 
         // Tambahkan reminder lain di sini, contoh:
         // Reminder(
