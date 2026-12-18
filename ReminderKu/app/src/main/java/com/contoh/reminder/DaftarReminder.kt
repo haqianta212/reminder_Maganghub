@@ -18,12 +18,12 @@ import java.time.LocalDate
  *               Ulangi.Sekali(LocalDate.of(tahun, bulan, tanggal))
  *               Ulangi.SetiapHari
  *               Ulangi.SetiapMinggu(setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY))
+ *    url    : (opsional) link yang terbuka saat notifikasi diketuk.
+ *             Tulis {tanggal} di dalam link, maka otomatis diganti
+ *             dengan tanggal hari itu (format 2026-12-19).
  *
  *  Nama hari: MONDAY (Senin), TUESDAY (Selasa), WEDNESDAY (Rabu),
  *  THURSDAY (Kamis), FRIDAY (Jumat), SATURDAY (Sabtu), SUNDAY (Minggu).
- *
- *  Setelah mengubah daftar ini, jalankan ulang aplikasi (tombol Run)
- *  lalu buka aplikasinya sekali agar jadwal baru terpasang.
  * =====================================================================
  */
 object DaftarReminder {
@@ -32,38 +32,20 @@ object DaftarReminder {
 
         Reminder(
             id = 1,
-            judul = "Minum air",
-            pesan = "Jangan lupa minum segelas air putih.",
-            jam = 9, menit = 0,
-            ulangi = Ulangi.SetiapHari
-        ),
-
-        Reminder(
-            id = 2,
-            judul = "Olahraga",
-            pesan = "Waktunya olahraga 30 menit.",
-            jam = 6, menit = 30,
+            judul = "Isi Absen Maganghub",
+            pesan = "Waktunya isi absen Maganghub hari ini. Ketuk untuk membuka halaman absen.",
+            jam = 15, menit = 30,
             ulangi = Ulangi.SetiapMinggu(
-                setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
-            )
+                setOf(
+                    DayOfWeek.MONDAY,
+                    DayOfWeek.TUESDAY,
+                    DayOfWeek.WEDNESDAY,
+                    DayOfWeek.THURSDAY,
+                    DayOfWeek.FRIDAY
+                )
+            ),
+            url = "https://monev.maganghub.kemnaker.go.id/dashboard/riwayat?date={tanggal}&view=detail"
         ),
-
-        Reminder(
-            id = 3,
-            judul = "Bayar tagihan listrik",
-            pesan = "Tagihan listrik jatuh tempo hari ini.",
-            jam = 10, menit = 0,
-            ulangi = Ulangi.Sekali(LocalDate.of(2026, 12, 20))
-        ),
-
-        // Tambahkan reminder lain di sini, contoh:
-        // Reminder(
-        //     id = 4,
-        //     judul = "Judul reminder",
-        //     pesan = "Isi pesan",
-        //     jam = 20, menit = 0,
-        //     ulangi = Ulangi.SetiapHari
-        // ),
     )
 }
 
@@ -81,5 +63,10 @@ data class Reminder(
     val pesan: String,
     val jam: Int,
     val menit: Int,
-    val ulangi: Ulangi
-)
+    val ulangi: Ulangi,
+    val url: String? = null
+) {
+    /** Link dengan {tanggal} diganti tanggal yang diberikan (default: hari ini). */
+    fun urlUntuk(tanggal: LocalDate = LocalDate.now()): String? =
+        url?.replace("{tanggal}", tanggal.toString())
+}

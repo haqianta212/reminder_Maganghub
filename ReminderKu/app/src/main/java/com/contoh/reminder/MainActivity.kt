@@ -3,6 +3,7 @@ package com.contoh.reminder
 import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -68,7 +69,7 @@ class MainActivity : Activity() {
     private fun tampilkanLayar() {
         wadah.removeAllViews()
 
-        wadah.addView(teks("ReminderKu", 26f, bold = true))
+        wadah.addView(teks("Absen Maganghub", 26f, bold = true))
         wadah.addView(teks("${DaftarReminder.semua.size} reminder terjadwal", 14f, warna = "#666666"))
         wadah.addView(jarak(12))
 
@@ -135,6 +136,20 @@ class MainActivity : Activity() {
                 if (berikutnya != null) "Berikutnya: ${berikutnya.format(formatWaktu)}" else "Sudah lewat",
                 13f, warna = if (berikutnya != null) "#1A73E8" else "#999999"
             ))
+            r.urlUntuk()?.let { link ->
+                addView(Button(this@MainActivity).apply {
+                    text = "Buka halaman absen hari ini"
+                    setOnClickListener { bukaLink(link) }
+                })
+            }
+        }
+    }
+
+    private fun bukaLink(link: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, "Tidak ada browser untuk membuka link", Toast.LENGTH_SHORT).show()
         }
     }
 
